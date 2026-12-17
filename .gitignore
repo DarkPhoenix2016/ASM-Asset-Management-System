@@ -1,0 +1,10 @@
+/vendor/
+/uploads/photos/*
+!/uploads/photos/.gitkeep
+/uploads/receipts/*
+!/uploads/receipts/.gitkeep
+/storage/backups/*.sql
+/storage/update_log.json
+/config/version.json
+.DS_Store
+Thumbs.db

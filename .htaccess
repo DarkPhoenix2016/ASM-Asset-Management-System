@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct browser access to internal folders and sensitive files
+    RewriteRule ^(config|includes|lang|sql|storage|uploads|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^(composer\.(json|lock)|README\.md|\.) - [F,L,NC]
+
+    # Allow requests already targeting public/ to pass through without looping
+    RewriteRule ^public(/|$) - [L]
+
+    # Route project root directly to public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Route all other paths (e.g. login.php, assets.php, assets/css/app.css, api/next_code.php) into public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
